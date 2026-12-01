@@ -3,3 +3,4 @@ export const MOMSFAKTOR_PRESENT = 1.25;
 export const MOMS_SATS_REDUCERAD = 0.12;
 export const MOMSFAKTOR_REDUCERAD = 1.12;
 export const MANGDRABATT_ANTALSGRANS = 10;
+export const MANGDRABATT_SATS = 0.05;
