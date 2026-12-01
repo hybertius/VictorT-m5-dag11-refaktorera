@@ -5,6 +5,7 @@
 
 import type { KassaRad, Order, Sokbar } from "./typer";
 import {
+  MANGDRABATT_ANTALSGRANS,
   MOMSFAKTOR_PRESENT,
   MOMSFAKTOR_REDUCERAD,
   MOMS_SATS_PRESENT,
@@ -25,7 +26,7 @@ export function beraknaOrder(rader: KassaRad[], rabattkod: string): Order {
   for (let i = 0; i < rader.length; i++) {
     const x = rader[i];
     let s = x.pris * x.antal;
-    if (x.antal >= 10) {
+    if (x.antal >= MANGDRABATT_ANTALSGRANS) {
       s = s - s * 0.05;
     }
     delsumma = delsumma + s;
