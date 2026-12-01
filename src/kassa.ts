@@ -5,13 +5,10 @@
 
 import type { KassaRad, Order, Sokbar } from "./typer";
 import { avrunda } from "./avrunda";
+import { beraknaMoms } from "./moms";
 import {
   MANGDRABATT_ANTALSGRANS,
   MANGDRABATT_SATS,
-  MOMSFAKTOR_PRESENT,
-  MOMSFAKTOR_REDUCERAD,
-  MOMS_SATS_PRESENT,
-  MOMS_SATS_REDUCERAD,
   RABATT_STUDENT_SATS,
   RABATTKOD_STUDENT,
   RABATTKOD_VANNER,
@@ -37,23 +34,7 @@ export function beraknaOrder(rader: KassaRad[], rabattkod: string): Order {
       s = s - s * MANGDRABATT_SATS;
     }
     delsumma = delsumma + s;
-    if (x.kategori === "present") {
-      m = m + s * MOMS_SATS_PRESENT / MOMSFAKTOR_PRESENT;
-    } else {
-      if (x.kategori === "bakverk") {
-        m = m + s * MOMS_SATS_REDUCERAD / MOMSFAKTOR_REDUCERAD;
-      } else {
-        if (x.kategori === "lunch") {
-          m = m + s * MOMS_SATS_REDUCERAD / MOMSFAKTOR_REDUCERAD;
-        } else {
-          if (x.kategori === "dryck") {
-            m = m + s * MOMS_SATS_REDUCERAD / MOMSFAKTOR_REDUCERAD;
-          } else {
-            m = m + s * MOMS_SATS_PRESENT / MOMSFAKTOR_PRESENT;
-          }
-        }
-      }
-    }
+    m = m + beraknaMoms(s, x.kategori);
     rader2.push({ namn: x.namn, summa: avrunda(s) });
   }
   if (rabattkod === RABATTKOD_STUDENT) {
