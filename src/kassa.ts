@@ -4,6 +4,7 @@
 // OBS: momssatserna och koderna är påhittade för övningen.
 
 import type { KassaRad, Order, Sokbar } from "./typer";
+import { avrunda } from "./avrunda";
 import {
   MANGDRABATT_ANTALSGRANS,
   MANGDRABATT_SATS,
@@ -53,7 +54,7 @@ export function beraknaOrder(rader: KassaRad[], rabattkod: string): Order {
         }
       }
     }
-    rader2.push({ namn: x.namn, summa: Math.round(s * 100) / 100 });
+    rader2.push({ namn: x.namn, summa: avrunda(s) });
   }
   if (rabattkod === RABATTKOD_STUDENT) {
     rab = delsumma * RABATT_STUDENT_SATS;
@@ -72,10 +73,10 @@ export function beraknaOrder(rader: KassaRad[], rabattkod: string): Order {
   }
   const t = delsumma - rab;
   return {
-    delsumma: Math.round(delsumma * 100) / 100,
-    rabatt: Math.round(rab * 100) / 100,
-    moms: Math.round(ratt * 100) / 100,
-    total: Math.round(t * 100) / 100,
+    delsumma: avrunda(delsumma),
+    rabatt: avrunda(rab),
+    moms: avrunda(ratt),
+    total: avrunda(t),
     rader: rader2,
   };
 }
