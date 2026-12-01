@@ -11,6 +11,7 @@ import {
   MOMSFAKTOR_REDUCERAD,
   MOMS_SATS_PRESENT,
   MOMS_SATS_REDUCERAD,
+  RABATTKOD_STUDENT,
 } from "./konstanter";
 
 let nr = 0;
@@ -50,7 +51,7 @@ export function beraknaOrder(rader: KassaRad[], rabattkod: string): Order {
     }
     rader2.push({ namn: x.namn, summa: Math.round(s * 100) / 100 });
   }
-  if (rabattkod === "STUDENT") {
+  if (rabattkod === RABATTKOD_STUDENT) {
     rab = delsumma * 0.1;
   } else if (rabattkod === "VÄNNER") {
     if (delsumma >= 100) {
