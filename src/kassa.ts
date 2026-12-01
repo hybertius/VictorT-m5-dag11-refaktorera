@@ -3,42 +3,15 @@
 // De anropar bara de tre exporterade funktionerna nedan, så allt inuti får du bygga om.
 // OBS: momssatserna och koderna är påhittade för övningen.
 
-import type { KassaRad, Order, Sokbar } from "./typer";
-import { avrunda } from "./avrunda";
-import { beraknaMoms } from "./moms";
-import { beraknaMangdrabatt, beraknaRabatt } from "./rabatt";
+import type { KassaRad, Sokbar } from "./typer";
+import { beraknaOrder } from "./order";
+
+export { beraknaOrder };
 
 let nr = 0;
 
 export function nollstallKvittonummer(): void {
   nr = 0;
-}
-
-export function beraknaOrder(rader: KassaRad[], rabattkod: string): Order {
-  let delsumma = 0;
-  let m = 0;
-  const rader2: { namn: string; summa: number }[] = [];
-  for (let i = 0; i < rader.length; i++) {
-    const x = rader[i];
-    const radSumma = x.pris * x.antal;
-    const s = radSumma - beraknaMangdrabatt(radSumma, x.antal);
-    delsumma = delsumma + s;
-    m = m + beraknaMoms(s, x.kategori);
-    rader2.push({ namn: x.namn, summa: avrunda(s) });
-  }
-  const rab = beraknaRabatt(delsumma, rabattkod);
-  let ratt = m - m * (rab / delsumma);
-  if (delsumma === 0) {
-    ratt = 0;
-  }
-  const t = delsumma - rab;
-  return {
-    delsumma: avrunda(delsumma),
-    rabatt: avrunda(rab),
-    moms: avrunda(ratt),
-    total: avrunda(t),
-    rader: rader2,
-  };
 }
 
 export function skapaKvitto(rader: KassaRad[], rabattkod: string): string {
