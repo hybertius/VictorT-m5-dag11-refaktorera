@@ -11,18 +11,18 @@ export function nollstallKvittonummer(): void {
   nr = 0;
 }
 
-export function beraknaOrder(r: KassaRad[], k: string): Order {
-  let d = 0;
+export function beraknaOrder(rader: KassaRad[], rabattkod: string): Order {
+  let delsumma = 0;
   let m = 0;
   let rab = 0;
   const rader2: { namn: string; summa: number }[] = [];
-  for (let i = 0; i < r.length; i++) {
-    const x = r[i];
+  for (let i = 0; i < rader.length; i++) {
+    const x = rader[i];
     let s = x.pris * x.antal;
     if (x.antal >= 10) {
       s = s - s * 0.05;
     }
-    d = d + s;
+    delsumma = delsumma + s;
     if (x.kategori === "present") {
       m = m + s * 0.25 / 1.25;
     } else {
@@ -42,24 +42,24 @@ export function beraknaOrder(r: KassaRad[], k: string): Order {
     }
     rader2.push({ namn: x.namn, summa: Math.round(s * 100) / 100 });
   }
-  if (k === "STUDENT") {
-    rab = d * 0.1;
-  } else if (k === "VÄNNER") {
-    if (d >= 100) {
-      rab = d * 0.15;
+  if (rabattkod === "STUDENT") {
+    rab = delsumma * 0.1;
+  } else if (rabattkod === "VÄNNER") {
+    if (delsumma >= 100) {
+      rab = delsumma * 0.15;
     } else {
       rab = 0;
     }
   } else {
     rab = 0;
   }
-  let ratt = m - m * (rab / d);
-  if (d === 0) {
+  let ratt = m - m * (rab / delsumma);
+  if (delsumma === 0) {
     ratt = 0;
   }
-  const t = d - rab;
+  const t = delsumma - rab;
   return {
-    delsumma: Math.round(d * 100) / 100,
+    delsumma: Math.round(delsumma * 100) / 100,
     rabatt: Math.round(rab * 100) / 100,
     moms: Math.round(ratt * 100) / 100,
     total: Math.round(t * 100) / 100,
@@ -67,9 +67,9 @@ export function beraknaOrder(r: KassaRad[], k: string): Order {
   };
 }
 
-export function skapaKvitto(r: KassaRad[], k: string): string {
+export function skapaKvitto(rader: KassaRad[], rabattkod: string): string {
   nr = nr + 1;
-  const o = beraknaOrder(r, k);
+  const o = beraknaOrder(rader, rabattkod);
   let s = "KAFÉ KARDEMUMMA\n";
   s = s + "Kvitto nr " + (nr < 10 ? "00" + nr : nr < 100 ? "0" + nr : nr) + "\n";
   s = s + "----------------\n";
