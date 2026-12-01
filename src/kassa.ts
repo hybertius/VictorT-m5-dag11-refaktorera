@@ -14,6 +14,7 @@ import {
   RABATT_STUDENT_SATS,
   RABATTKOD_STUDENT,
   RABATTKOD_VANNER,
+  RABATT_VANNER_MINSTA_DELSUMMA,
   RABATT_VANNER_SATS,
 } from "./konstanter";
 
@@ -57,7 +58,7 @@ export function beraknaOrder(rader: KassaRad[], rabattkod: string): Order {
   if (rabattkod === RABATTKOD_STUDENT) {
     rab = delsumma * RABATT_STUDENT_SATS;
   } else if (rabattkod === RABATTKOD_VANNER) {
-    if (delsumma >= 100) {
+    if (delsumma >= RABATT_VANNER_MINSTA_DELSUMMA) {
       rab = delsumma * RABATT_VANNER_SATS;
     } else {
       rab = 0;

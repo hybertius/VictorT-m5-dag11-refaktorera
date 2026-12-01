@@ -8,3 +8,4 @@ export const RABATTKOD_STUDENT = "STUDENT";
 export const RABATTKOD_VANNER = "VÄNNER";
 export const RABATT_STUDENT_SATS = 0.1;
 export const RABATT_VANNER_SATS = 0.15;
+export const RABATT_VANNER_MINSTA_DELSUMMA = 100;
