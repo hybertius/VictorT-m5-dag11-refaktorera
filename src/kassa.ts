@@ -4,6 +4,12 @@
 // OBS: momssatserna och koderna är påhittade för övningen.
 
 import type { KassaRad, Order, Sokbar } from "./typer";
+import {
+  MOMSFAKTOR_PRESENT,
+  MOMSFAKTOR_REDUCERAD,
+  MOMS_SATS_PRESENT,
+  MOMS_SATS_REDUCERAD,
+} from "./konstanter";
 
 let nr = 0;
 
@@ -24,18 +30,18 @@ export function beraknaOrder(rader: KassaRad[], rabattkod: string): Order {
     }
     delsumma = delsumma + s;
     if (x.kategori === "present") {
-      m = m + s * 0.25 / 1.25;
+      m = m + s * MOMS_SATS_PRESENT / MOMSFAKTOR_PRESENT;
     } else {
       if (x.kategori === "bakverk") {
-        m = m + s * 0.12 / 1.12;
+        m = m + s * MOMS_SATS_REDUCERAD / MOMSFAKTOR_REDUCERAD;
       } else {
         if (x.kategori === "lunch") {
-          m = m + s * 0.12 / 1.12;
+          m = m + s * MOMS_SATS_REDUCERAD / MOMSFAKTOR_REDUCERAD;
         } else {
           if (x.kategori === "dryck") {
-            m = m + s * 0.12 / 1.12;
+            m = m + s * MOMS_SATS_REDUCERAD / MOMSFAKTOR_REDUCERAD;
           } else {
-            m = m + s * 0.25 / 1.25;
+            m = m + s * MOMS_SATS_PRESENT / MOMSFAKTOR_PRESENT;
           }
         }
       }
